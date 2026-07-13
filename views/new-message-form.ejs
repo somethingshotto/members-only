@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+
+<div class="form-card">
+  <h1>New Message</h1>
+  <form method="POST" action="/messages/new">
+    <input type="text" name="title" placeholder="Title" required>
+    <textarea name="text" placeholder="What's on your mind?" rows="5" required></textarea>
+    <button type="submit">Post</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

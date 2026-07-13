@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<h1>Messages</h1>
+
+<% if (messages.length === 0) { %>
+  <p class="empty">No messages yet. Be the first to post!</p>
+<% } %>
+
+<div class="message-list">
+  <% messages.forEach(message => { %>
+    <div class="message-card">
+      <h3><%= message.title %></h3>
+      <p><%= message.text %></p>
+
+      <div class="message-meta">
+        <% if (currentUser && currentUser.membership_status) { %>
+          <span>By <%= message.first_name %> <%= message.last_name %></span>
+          <span>· <%= message.timestamp.toDateString() %></span>
+        <% } else { %>
+          <span>Posted anonymously</span>
+        <% } %>
+      </div>
+
+      <% if (currentUser && currentUser.is_admin) { %>
+        <form method="POST" action="/messages/<%= message.id %>/delete" class="delete-form">
+          <button type="submit" class="btn-delete">Delete</button>
+        </form>
+      <% } %>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('partials/footer') %>

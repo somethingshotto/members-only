@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+
+<div class="form-card">
+  <h1>Join the Club</h1>
+  <% if (typeof error !== "undefined") { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+  <form method="POST" action="/join">
+    <input type="password" name="passcode" placeholder="Enter secret passcode" required>
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

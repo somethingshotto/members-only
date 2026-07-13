@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members Only</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="logo">Members Only</a>
+    <div class="nav-links">
+      <% if (currentUser) { %>
+        <span class="welcome">Hi, <%= currentUser.first_name %></span>
+        <% if (!currentUser.membership_status) { %>
+          <a href="/join">Become a member</a>
+        <% } %>
+        <a href="/messages/new">New Message</a>
+        <a href="/logout">Log out</a>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a href="/sign-up">Sign up</a>
+      <% } %>
+    </div>
+  </nav>
+  <main class="container">
