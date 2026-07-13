@@ -19,7 +19,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(session({
   store: new pgSession({
     pool,
-    createTableIfMissing: true, // creates the session table automatically
+    createTableIfMissing: true, 
   }),
   secret: process.env.SESSION_SECRET,
   resave: false,
@@ -28,11 +28,9 @@ app.use(session({
 
 
 
-// ...after session middleware...
 app.use(passport.initialize());
 app.use(passport.session());
 
-// make currentUser available in every view
 app.use((req, res, next) => {
   res.locals.currentUser = req.user;
   next();
